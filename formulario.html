@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if livro %}Editar Livro{% else %}Novo Livro{% endif %}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm max-width-600 mx-auto">
+    <div class="card-header bg-dark text-white">
+        <h3 class="mb-0">{% if livro %}Editar Cadastro: {{ livro.titulo }}{% else %}Inserir Novo Livro{% endif %}</h3>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">Título</label>
+                    <input type="text" name="titulo" class="form-content form-control" value="{{ livro.titulo if livro else '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Autor</label>
+                    <input type="text" name="autor" class="form-control" value="{{ livro.autor if livro else '' }}" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Editora</label>
+                    <input type="text" name="editora" class="form-control" value="{{ livro.editora if livro else '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Gênero</label>
+                    <input type="text" name="genero" class="form-control" value="{{ livro.genero if livro else '' }}">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">ISBN</label>
+                    <input type="text" name="isbn" class="form-control" value="{{ livro.isbn if livro else '' }}" {% if livro %}readonly{% endif %} required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Localização</label>
+                    <input type="text" name="localizacao" class="form-control" value="{{ livro.localizacao if livro else '' }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Páginas</label>
+                    <input type="number" name="paginas" class="form-control" value="{{ livro.paginas if livro else '' }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Ano de Publicação</label>
+                    <input type="number" name="ano_publicacao" class="form-control" value="{{ livro.ano_publicacao if livro else '' }}">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Status</label>
+                    <select name="status" class="form-select">
+                        <option value="disponivel" {% if livro and livro.status == 'disponivel' %}selected{% endif %}>Disponível</option>
+                        <option value="emprestado" {% if livro and livro.status == 'emprestado' %}selected{% endif %}>Emprestado</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-2 justify-content-end">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancelar</a>
+                <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

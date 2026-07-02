@@ -1,0 +1,35 @@
+[
+    {
+      "autor": "George Orwell",
+      "editora": "Companhia das Letras",
+      "genero": "Distopia",
+      "isbn": "978-8535914899",
+      "localizacao": "Estante A1, Prateleira 2",
+      "paginas": 416,
+      "status": "disponivel",
+      "titulo": "1984"
+    },
+    {
+      "ano_publicacao": 1949,
+      "autor": "George Orwell",
+      "editora": "Companhia das Letras",
+      "genero": "Distopia",
+      "isbn": "978-85359148XX",
+      "localizacao": "Estante A1, Prateleira 2",
+      "paginas": 416,
+      "status": "disponivel",
+      "titulo": "1984"
+    },
+    {
+      "ano_publicacao": 1949,
+      "autor": "George Orwell",
+      "editora": "Companhia das Letras",
+      "genero": "Distopia",
+      "isbn": "978-85359148XY",
+      "localizacao": "Estante A1, Prateleira 2",
+      "paginas": 416,
+      "status": "disponivel",
+      "titulo": "1984"
+    }
+  ]
+  
